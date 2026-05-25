@@ -620,7 +620,7 @@ export default function CreateAssetModal({
             }
         }
 
-        if (validItems.length === 0) {
+        if (validItems.length === 0 && (taxationMode || statusId === 1)) {
             toast.warning("Please fill item details properly");
             return;
         }
@@ -658,7 +658,7 @@ export default function CreateAssetModal({
                 const user = JSON.parse(localStorage.getItem("user"));
 
                 const response = await axios.post(
-                    "${API_URL}/asset/create",
+                    `${API_URL}/asset/create`,
                     {
                         ...formWithStatus,
                         created_by: user.user_id
