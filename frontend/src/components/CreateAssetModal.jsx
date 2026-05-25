@@ -100,6 +100,7 @@ export default function CreateAssetModal({
         if (!form.consignee_address) newErrors.consignee_address = "Required";
         if (!form.consignee_location) newErrors.consignee_location = "Required";
         if (!form.consignee_gstin) newErrors.consignee_gstin = "Required";
+        if (!form.consignee_cost_center) newErrors.consignee_cost_center = "Required";
 
         if (!form.ship_to_name) newErrors.ship_to_name = "Required";
         if (!form.ship_to_address) newErrors.ship_to_address = "Required";
