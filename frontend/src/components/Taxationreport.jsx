@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import API_URL from "../config";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import {
@@ -201,7 +202,7 @@ export default function TaxationReport() {
         setLoading(true);
         setError("");
         try {
-            const res = await axios.get("http://localhost:5001/asset/disposal-report", { params });
+            const res = await axios.get("${API_URL}/asset/disposal-report", { params });
             setRecords(res.data);
             setCurrentPage(1);
         } catch {

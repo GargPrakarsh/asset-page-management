@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../config";
 import UserModal from "../components/UserModal";
 import "./Requester.css";
 import "../components/AssetList.css";
@@ -30,7 +31,7 @@ export default function Admin() {
 
     const fetchUsers = async () => {
         try {
-            const res = await axios.get("http://localhost:5001/admin/users");
+            const res = await axios.get("${API_URL}/admin/users");
             setUsers(res.data);
         } catch (err) {
             console.error(err);

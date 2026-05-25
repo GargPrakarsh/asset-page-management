@@ -2,6 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
+import API_URL from "./config";
 
 const ROLE_ROUTES = {
   requester: "/requester",
@@ -29,7 +30,7 @@ export default function Login() {
     setError("");
 
     try {
-      const res = await axios.post("http://localhost:5001/login", {
+      const res = await axios.post(`${API_URL}/login`, {
         username,
         password,
       });

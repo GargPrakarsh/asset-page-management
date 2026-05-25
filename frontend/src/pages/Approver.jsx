@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import API_URL from "../config";
 import CreateAssetModal from "../components/CreateAssetModal";
 import ApproverList from "../components/ApproverList";
 import "./Dashboard.css";
@@ -29,7 +30,7 @@ export default function Approver() {
 
     const fetchAssets = async () => {
         try {
-            const res = await axios.get("http://localhost:5001/asset/list");
+            const res = await axios.get("${API_URL}/asset/list");
             const filtered = res.data.filter(
                 (a) => a.trans_status_id === 1 || a.trans_status_id === 2
             );
@@ -59,7 +60,7 @@ export default function Approver() {
 
     const handleView = async (id) => {
         try {
-            const res = await axios.get(`http://localhost:5001/asset/${id}`);
+            const res = await axios.get(`${API_URL}/asset/${id}`);
             setSelectedAsset(res.data);
             setShowModal(true);
         } catch (err) {

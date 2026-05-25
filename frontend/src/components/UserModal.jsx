@@ -1,7 +1,9 @@
 import "./UserModal.css";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { toast } from "react-toastify";
 import { useTheme } from "../context/ThemeContext";
+import API_URL from "../config";
 
 export default function UserModal({ editData, onClose, onSuccess }) {
 
@@ -60,23 +62,23 @@ export default function UserModal({ editData, onClose, onSuccess }) {
         try {
             if (isEditMode) {
                 await axios.put(
-                    `http://localhost:5001/admin/users/${editData.user_id}`,
+                    `${API_URL}/admin/users/${editData.user_id}`,
                     form
                 );
-                alert("User updated successfully ✅");
+                toast.success("User updated successfully");
             } else {
                 await axios.post(
-                    "http://localhost:5001/admin/users",
+                    "${API_URL}/admin/users",
                     form
                 );
-                alert("User created successfully ✅");
+                toast.success("User created successfully");
             }
 
             onSuccess();
 
         } catch (err) {
             console.error("Error saving user:", err);
-            alert("Operation failed ❌");
+            toast.error("Operation failed");
         }
     };
 

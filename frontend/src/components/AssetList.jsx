@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { toast } from "react-toastify";
 import "./AssetList.css";
 import CreateAssetModal from "./CreateAssetModal";
 import { FaEye, FaTrash, FaPen } from "react-icons/fa";
+import API_URL from "../config";
 
 export default function AssetList() {
 
@@ -26,7 +28,7 @@ export default function AssetList() {
 
     const fetchAssets = async () => {
         try {
-            const res = await axios.get("http://localhost:5001/asset/list");
+            const res = await axios.get(`${API_URL}/asset/list`);
             setAssets(res.data);
         } catch (err) {
             console.error(err);
@@ -35,7 +37,7 @@ export default function AssetList() {
 
     const handleView = async (id) => {
         try {
-            const res = await axios.get(`http://localhost:5001/asset/${id}`);
+            const res = await axios.get(`${API_URL}/asset/${id}`);
             setSelectedAsset(res.data);
             setShowModal(true);
         } catch (err) {
@@ -55,12 +57,12 @@ export default function AssetList() {
         );
         if (!confirmDelete) return;
         try {
-            await axios.delete(`http://localhost:5001/asset/delete/${id}`);
-            alert("Record deleted successfully ✅");
+            await axios.delete(`${API_URL}/asset/delete/${id}`);
+            toast.success("Record deleted successfully");
             fetchAssets(); // refresh table
         } catch (err) {
             console.error(err);
-            alert("Failed to delete record ❌");
+            toast.error("Failed to delete record");
         }
     };
 

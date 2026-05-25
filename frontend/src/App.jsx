@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import Login from "./Login";
 
 import Requester from "./pages/Requester";
@@ -12,6 +14,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 function App() {
   return (
     <ThemeProvider>
+      <ToastContainer position="top-right" autoClose={3000} theme="dark" />
       <BrowserRouter>
         <Routes>
 

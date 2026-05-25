@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "./AssetList.css";
+import API_URL from "../config";
 import CreateAssetModal from "./CreateAssetModal";
 import TaxInvoiceModal from "./TaxInvoiceModal";
 import { FaEye, FaHistory, FaCheckCircle, FaPen, FaFileAlt } from "react-icons/fa";
@@ -11,7 +12,7 @@ function StatusHistoryPanel({ assetId }) {
     const [history, setHistory] = useState([]);
 
     useEffect(() => {
-        axios.get(`http://localhost:5001/asset/full-history/${assetId}`)
+        axios.get(`${API_URL}/asset/full-history/${assetId}`)
             .then(res => setHistory(res.data))
             .catch(err => console.error(err));
     }, [assetId]);
@@ -75,7 +76,7 @@ export default function TaxationAssetList() {
 
     const fetchAssets = async () => {
         try {
-            const res = await axios.get("http://localhost:5001/asset/list/taxation");
+            const res = await axios.get("${API_URL}/asset/list/taxation");
             setAssets(res.data);  // ✅ correct
         } catch (err) {
             console.error(err);
@@ -84,7 +85,7 @@ export default function TaxationAssetList() {
 
     const handleView = async (id) => {
         try {
-            const res = await axios.get(`http://localhost:5001/asset/${id}`);
+            const res = await axios.get(`${API_URL}/asset/${id}`);
             setSelectedAsset(res.data);
             setShowModal(true);
         } catch (err) {

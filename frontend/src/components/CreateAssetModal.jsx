@@ -2,7 +2,9 @@ import React from "react";
 import "./CreateAssetModal.css";
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { toast } from "react-toastify";
 import { useTheme } from "../context/ThemeContext";
+import API_URL from "../config";
 
 export default function CreateAssetModal({
     onClose,
@@ -137,7 +139,7 @@ export default function CreateAssetModal({
         if (editData?.id) {
 
             // 🔥 FETCH FULL DATA
-            axios.get(`http://localhost:5001/asset/${editData.id}`)
+            axios.get(`${API_URL}/asset/${editData.id}`)
                 .then(res => {
                     const fullData = res.data;
 
@@ -190,9 +192,9 @@ export default function CreateAssetModal({
                     // editData is a shallow list row and may have stale/missing category_id
                     const categoryId = fullData.asset_category_id;
                     if (categoryId) {
-                        axios.get(`http://localhost:5001/master/entity/${categoryId}`)
+                        axios.get(`${API_URL}/master/entity/${categoryId}`)
                             .then(res => setEntities(res.data));
-                        axios.get(`http://localhost:5001/master/consigner/${categoryId}`)
+                        axios.get(`${API_URL}/master/consigner/${categoryId}`)
                             .then(res => setConsigners(res.data));
                     }
 
@@ -212,7 +214,7 @@ export default function CreateAssetModal({
             fetchTaxDocuments(editData.id);
 
             axios.get(
-                `http://localhost:5001/asset/full-history/${editData.id}`
+                `${API_URL}/asset/full-history/${editData.id}`
             ).then(res => setHistory(res.data));
         }
 
@@ -254,33 +256,33 @@ export default function CreateAssetModal({
                 consigner_id: ""
             }));
 
-            axios.get(`http://localhost:5001/master/entity/${value}`)
+            axios.get(`${API_URL}/master/entity/${value}`)
                 .then(res => setEntities(res.data))
                 .catch(err => console.log(err));
 
-            axios.get(`http://localhost:5001/master/consigner/${value}`)
+            axios.get(`${API_URL}/master/consigner/${value}`)
                 .then(res => setConsigners(res.data))
                 .catch(err => console.log(err));
         }
     };
 
     useEffect(() => {
-        axios.get("http://localhost:5001/master/sales-type")
+        axios.get("${API_URL}/master/sales-type")
             .then(res => setSalesTypes(res.data));
 
-        axios.get("http://localhost:5001/master/asset-category")
+        axios.get("${API_URL}/master/asset-category")
             .then(res => setAssetCategories(res.data));
 
-        axios.get("http://localhost:5001/master/unit-category")
+        axios.get("${API_URL}/master/unit-category")
             .then(res => setUnitCategories(res.data));
 
-        axios.get("http://localhost:5001/master/document-type")
+        axios.get("${API_URL}/master/document-type")
             .then(res => setDocumentTypes(res.data));
 
-        axios.get("http://localhost:5001/master/transaction-type")
+        axios.get("${API_URL}/master/transaction-type")
             .then(res => setTransactionTypes(res.data));
 
-        axios.get("http://localhost:5001/master/uqc")
+        axios.get("${API_URL}/master/uqc")
             .then(res => setUqcList(res.data))
             .catch(err => console.log(err));
 
@@ -392,7 +394,7 @@ export default function CreateAssetModal({
     const fetchDocuments = async (assetId) => {
         try {
             const res = await axios.get(
-                `http://localhost:5001/asset/documents/${assetId}`
+                `${API_URL}/asset/documents/${assetId}`
             );
             setDocuments(res.data);
         } catch (err) {
@@ -405,7 +407,7 @@ export default function CreateAssetModal({
         try {
 
             const res = await axios.get(
-                `http://localhost:5001/asset/fa-documents/${assetId}`
+                `${API_URL}/asset/fa-documents/${assetId}`
             );
 
             setFaDocuments(res.data);
@@ -427,7 +429,7 @@ export default function CreateAssetModal({
                 formData.append("file", file);
 
                 await axios.post(
-                    `http://localhost:5001/asset/upload/${assetId}`,
+                    `${API_URL}/asset/upload/${assetId}`,
                     formData,
                     {
                         headers: {
@@ -438,7 +440,7 @@ export default function CreateAssetModal({
             }
         } catch (err) {
             console.error("Upload failed:", err);
-            alert("File upload failed ❌");
+            toast.error("File upload failed");
         }
     };
 
@@ -457,7 +459,7 @@ export default function CreateAssetModal({
                 formData.append("userId", user.user_id);
 
                 await axios.post(
-                    `http://localhost:5001/asset/fa-upload/${assetId}`,
+                    `${API_URL}/asset/fa-upload/${assetId}`,
                     formData,
                     {
                         headers: {
@@ -479,7 +481,7 @@ export default function CreateAssetModal({
     const fetchTaxDocuments = async (assetId) => {
         try {
             const res = await axios.get(
-                `http://localhost:5001/asset/tax-documents/${assetId}`
+                `${API_URL}/asset/tax-documents/${assetId}`
             );
             setTaxDocuments(res.data);
         } catch (err) {
@@ -506,7 +508,7 @@ export default function CreateAssetModal({
                 formData.append("userId", user.user_id);
 
                 await axios.post(
-                    `http://localhost:5001/asset/tax-upload/${assetId}`,
+                    `${API_URL}/asset/tax-upload/${assetId}`,
                     formData,
                     {
                         headers: {
@@ -536,7 +538,7 @@ export default function CreateAssetModal({
     const handleStatusChange = async (statusId) => {
 
         if ((statusId === 7 || statusId === 10 || statusId === 12) && !approverComment.trim()) {
-            alert("Comment is mandatory for Reject / Refer Back ❌");
+            toast.warning("Comment is mandatory for Reject / Refer Back");
             return;
         }
 
@@ -545,7 +547,7 @@ export default function CreateAssetModal({
             const userId = user.user_id;
 
             await axios.put(
-                `http://localhost:5001/asset/update-status/${editData.id}`,
+                `${API_URL}/asset/update-status/${editData.id}`,
                 {
                     newStatusId: statusId,
                     comment: approverComment,
@@ -554,12 +556,12 @@ export default function CreateAssetModal({
                 }
             );
 
-            alert("Status updated successfully ✅");
+            toast.success("Status updated successfully");
             onClose();
 
         } catch (err) {
             console.error(err);
-            alert("Failed to update status ❌");
+            toast.error("Failed to update status");
         }
     };
 
@@ -577,7 +579,7 @@ export default function CreateAssetModal({
 
             // Step 1: update status to FA Rejected (8)
             await axios.put(
-                `http://localhost:5001/asset/update-status/${editData.id}`,
+                `${API_URL}/asset/update-status/${editData.id}`,
                 {
                     newStatusId: 8,
                     comment: approverComment,
@@ -588,17 +590,17 @@ export default function CreateAssetModal({
 
             // Step 2: delete record
             await axios.delete(
-                `http://localhost:5001/asset/delete/${editData.id}`
+                `${API_URL}/asset/delete/${editData.id}`
             );
 
-            alert("Asset rejected and deleted ❌");
+            toast.success("Asset rejected and deleted");
 
             onClose();
 
         } catch (err) {
 
             console.error(err);
-            alert("Failed to reject asset");
+            toast.error("Failed to reject asset");
 
         }
 
@@ -613,13 +615,13 @@ export default function CreateAssetModal({
         if (!taxationMode && statusId === 1) {
             const isValid = validateForm();
             if (!isValid) {
-                alert("Please fill all mandatory fields before submitting ❌");
+                toast.warning("Please fill all mandatory fields before submitting");
                 return;
             }
         }
 
         if (validItems.length === 0) {
-            alert("Please fill item details properly ❌");
+            toast.warning("Please fill item details properly");
             return;
         }
 
@@ -643,7 +645,7 @@ export default function CreateAssetModal({
                 console.log("FINAL PAYLOAD:", formWithStatus);
 
                 await axios.put(
-                    `http://localhost:5001/asset/update/${form.id}`,
+                    `${API_URL}/asset/update/${form.id}`,
                     {
                         ...formWithStatus,
                         updated_by: user.user_id,
@@ -656,7 +658,7 @@ export default function CreateAssetModal({
                 const user = JSON.parse(localStorage.getItem("user"));
 
                 const response = await axios.post(
-                    "http://localhost:5001/asset/create",
+                    "${API_URL}/asset/create",
                     {
                         ...formWithStatus,
                         created_by: user.user_id
@@ -680,17 +682,17 @@ export default function CreateAssetModal({
             }
 
             if (!taxationMode) {
-                alert("Asset saved successfully ✅");
+                toast.success("Asset saved successfully");
                 onClose();
             } else {
                 // 🔥 FIX: Don't close modal — let user Validate after Save
                 setIsSaved(true);
-                alert("Saved successfully ✅ You can now click Validate.");
+                toast.success("Saved successfully. You can now click Validate.");
             }
 
         } catch (error) {
             console.error("Error saving asset:", error);
-            alert("Failed to save asset ❌");
+            toast.error("Failed to save asset");
         }
     };
 
@@ -720,18 +722,18 @@ export default function CreateAssetModal({
 
         // ✅ Must be saved first
         if (!isSaved) {
-            alert("Please Save before validating ❌");
+            toast.warning("Please Save before validating");
             return;
         }
 
         // ✅ Tax Invoice No and Date are mandatory
         if (!form.tax_invoice_no || !form.tax_invoice_no.trim()) {
-            alert("Tax Invoice Number is mandatory ❌");
+            toast.warning("Tax Invoice Number is mandatory");
             return;
         }
 
         if (!form.tax_invoice_date || !form.tax_invoice_date.trim()) {
-            alert("Tax Invoice Date is mandatory ❌");
+            toast.warning("Tax Invoice Date is mandatory");
             return;
         }
 
@@ -739,7 +741,7 @@ export default function CreateAssetModal({
         const isFormValid = validateForm();
 
         if (!isFormValid) {
-            alert("Please fill all mandatory fields ❌");
+            toast.warning("Please fill all mandatory fields");
             return;
         }
 
@@ -747,19 +749,19 @@ export default function CreateAssetModal({
         for (let item of items) {
 
             if (!item.description || !item.quantity || !item.rate || !item.hsn_code) {
-                alert("Please fill all item fields ❌");
+                toast.warning("Please fill all item fields");
                 return;
             }
 
             // ✅ GST Rate mandatory only if With Tax
             if (form.tax_type !== "Without Tax") {
                 if (!item.gst_rate || parseFloat(item.gst_rate) <= 0) {
-                    alert("GST Rate is mandatory for With Tax ❌");
+                    toast.warning("GST Rate is mandatory for With Tax");
                     return;
                 }
 
                 if (!item.gst_amount || parseFloat(item.gst_amount) <= 0) {
-                    alert("GST calculation invalid ❌");
+                    toast.error("GST calculation invalid");
                     return;
                 }
             }
@@ -769,7 +771,7 @@ export default function CreateAssetModal({
         if (form.tax_type !== "Without Tax") {
             const totalGST = getGSTSummary().reduce((sum, g) => sum + g.amount, 0);
             if (totalGST <= 0) {
-                alert("Total GST cannot be zero ❌");
+                toast.warning("Total GST cannot be zero");
                 return;
             }
         }
@@ -777,7 +779,7 @@ export default function CreateAssetModal({
         try {
 
             await axios.put(
-                `http://localhost:5001/asset/validate/${form.id}`,
+                `${API_URL}/asset/validate/${form.id}`,
                 {
                     userId: JSON.parse(localStorage.getItem("user")).user_id
                 }
@@ -785,18 +787,18 @@ export default function CreateAssetModal({
 
             setIsValidated(true);
 
-            alert("Validated successfully ✅");
+            toast.success("Validated successfully");
 
         } catch (err) {
             console.error(err);
-            alert("Validation failed ❌");
+            toast.error("Validation failed");
         }
     };
 
     const handleApprove = async () => {
 
         if (!isValidated) {
-            alert("Please Validate before Approving ❌");
+            toast.warning("Please Validate before Approving");
             return;
         }
 
@@ -806,7 +808,7 @@ export default function CreateAssetModal({
 
         } catch (err) {
             console.error(err);
-            alert("Approval failed ❌");
+            toast.error("Approval failed");
         }
     };
 
@@ -817,7 +819,7 @@ export default function CreateAssetModal({
             await handleStatusChange(4);
         } catch (err) {
             console.error(err);
-            alert("FA Approval failed ❌");
+            toast.error("FA Approval failed");
         }
     };
 
@@ -1410,7 +1412,7 @@ export default function CreateAssetModal({
                                         </div>
 
                                         <a
-                                            href={`http://localhost:5001/asset/download/${doc.id}`}
+                                            href={`${API_URL}/asset/download/${doc.id}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="view-btn">
@@ -1464,7 +1466,7 @@ export default function CreateAssetModal({
                                                 </div>
 
                                                 <a
-                                                    href={`http://localhost:5001/asset/download/${doc.id}`}
+                                                    href={`${API_URL}/asset/download/${doc.id}`}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     className="view-btn"
@@ -1526,7 +1528,7 @@ export default function CreateAssetModal({
                                                 </div>
 
                                                 <a
-                                                    href={`http://localhost:5001/asset/download/${doc.id}`}
+                                                    href={`${API_URL}/asset/download/${doc.id}`}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     className="view-btn"

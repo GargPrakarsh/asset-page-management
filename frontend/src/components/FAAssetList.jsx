@@ -3,6 +3,7 @@ import axios from "axios";
 import "./AssetList.css";
 import CreateAssetModal from "./CreateAssetModal";
 import { FaEye } from "react-icons/fa";
+import API_URL from "../config";
 
 export default function FAAssetList() {
 
@@ -28,7 +29,7 @@ export default function FAAssetList() {
     const fetchAssets = async () => {
         try {
 
-            const res = await axios.get("http://localhost:5001/asset/list");
+            const res = await axios.get("${API_URL}/asset/list");
 
             const filtered = res.data.filter(
                 (a) => a.trans_status_id === 2
@@ -46,7 +47,7 @@ export default function FAAssetList() {
         try {
 
             const res = await axios.get(
-                `http://localhost:5001/asset/${id}`
+                `${API_URL}/asset/${id}`
             );
 
             setSelectedAsset(res.data);

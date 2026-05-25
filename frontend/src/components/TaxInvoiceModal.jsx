@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../config";
 import {
     Document, Page, Text, View, StyleSheet, PDFViewer, Font
 } from "@react-pdf/renderer";
@@ -443,7 +444,7 @@ export default function TaxInvoiceModal({ assetId, onClose }) {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        axios.get(`http://localhost:5001/asset/invoice/${assetId}`)
+        axios.get(`${API_URL}/asset/invoice/${assetId}`)
             .then(res => setData(res.data))
             .catch(err => {
                 console.error(err);
