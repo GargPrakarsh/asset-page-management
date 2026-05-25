@@ -1,0 +1,613 @@
+/* ============================================================
+   ASSET LIST — THEME VARIABLES
+   These extend the variables set in Dashboard.css
+   ============================================================ */
+
+.theme-dark {
+    /* Asset card */
+    --bg-asset-card:        linear-gradient(145deg, #1b1b1b, #121212);
+    --border-asset-card:    rgba(255, 255, 255, 0.05);
+    --shadow-asset-card:    0 25px 60px rgba(0, 0, 0, 0.7);
+
+    /* Card heading */
+    --color-card-heading:   #f1f5f9;
+
+    /* Table header row */
+    --bg-table-head:        #252525;
+    --color-table-head:     #9ca3af;
+
+    /* Table body */
+    --color-table-cell:     #e5e5e5;
+    --border-table-row:     rgba(255, 255, 255, 0.05);
+    --bg-table-row-hover:   rgba(79, 70, 229, 0.08);
+
+    /* Filter inputs (inside asset card) */
+    --bg-filter-input:      #1e1e1e;
+    --border-filter-input:  #333333;
+    --color-filter-input:   #f1f5f9;
+
+    /* Pagination */
+    --bg-pagination-btn:    #1a1a1a;
+    --border-pagination:    #2e2e2e;
+    --color-pagination-btn: #cccccc;
+    --bg-pagination-disabled: #111111;
+    --color-pagination-disabled: #555555;
+
+    /* Modal history border */
+    --border-modal-actions: #2a2a2a;
+}
+
+.theme-light {
+    /* Asset card */
+    --bg-asset-card:     linear-gradient(145deg, #ffffff, #f5f7fa);
+    --border-asset-card: rgba(0, 0, 0, 0.07);
+    --shadow-asset-card: 0 8px 32px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0,0,0,0.05);
+
+    /* Card heading */
+    --color-card-heading:   #1a1d2e;
+
+    /* Table header row */
+    --bg-table-head:     #f0f2f7;
+    --color-table-head:     #6b7280;
+
+    /* Table body */
+    --color-table-cell:     #2d3148;
+    --border-table-row:     rgba(0, 0, 0, 0.055);
+    --bg-table-row-hover:   rgba(79, 70, 229, 0.05);
+
+    /* Filter inputs (inside asset card) */
+    --bg-filter-input:   #ffffff;
+    --border-filter-input: #dde1eb;
+    --color-filter-input:   #1a1d2e;
+
+    /* Pagination */
+    --bg-pagination-btn:    #ffffff;
+    --border-pagination:    #d1d8ee;
+    --color-pagination-btn: #4a4f6a;
+    --bg-pagination-disabled: #f0f2fa;
+    --color-pagination-disabled: #b0b8d0;
+
+    /* Modal history border */
+    --border-modal-actions: #e2e6f3;
+}
+
+/* ============================================================
+   ASSET TABLE CONTAINER (legacy selector)
+   ============================================================ */
+
+.asset-table-container {
+    margin: 60px auto;
+    width: 95%;
+    max-width: 1400px;
+    background: var(--bg-asset-card);
+    padding: 35px 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-asset-card);
+    border: 1px solid var(--border-asset-card);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.asset-table-container h2 {
+    color: var(--color-card-heading);
+    margin-bottom: 25px;
+    font-size: 22px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+
+.asset-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+/* Column widths */
+.asset-table th:nth-child(1),  .asset-table td:nth-child(1)  { min-width: 90px; }
+.asset-table th:nth-child(2),  .asset-table td:nth-child(2)  { min-width: 100px; }
+.asset-table th:nth-child(3),  .asset-table td:nth-child(3)  { min-width: 100px; }
+.asset-table th:nth-child(4),  .asset-table td:nth-child(4)  { min-width: 100px; }
+.asset-table th:nth-child(5),  .asset-table td:nth-child(5)  { min-width: 100px; }
+.asset-table th:nth-child(6),  .asset-table td:nth-child(6)  { min-width: 80px; }
+.asset-table th:nth-child(7),  .asset-table td:nth-child(7)  { min-width: 90px; }
+.asset-table th:nth-child(8),  .asset-table td:nth-child(8)  { min-width: 100px; }
+.asset-table th:nth-child(9),  .asset-table td:nth-child(9)  { min-width: 120px; }
+.asset-table th:nth-child(10), .asset-table td:nth-child(10) { min-width: 120px; }
+.asset-table th:nth-child(11), .asset-table td:nth-child(11) { min-width: 140px; }
+.asset-table th:nth-child(12), .asset-table td:nth-child(12) { min-width: 120px; }
+
+.asset-table td:nth-child(6) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Header */
+.asset-table thead {
+    background: var(--bg-table-head);
+    transition: background 0.3s ease;
+}
+
+.asset-table th {
+    text-align: left;
+    padding: 16px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-table-head);
+    transition: color 0.3s ease;
+}
+
+/* Body cells */
+.asset-table td {
+    padding: 18px 16px;
+    color: var(--color-table-cell);
+    font-size: 14px;
+    vertical-align: middle;
+    transition: color 0.3s ease;
+}
+
+/* Shared override — compact for denser tables */
+.asset-table th,
+.asset-table td {
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 8px 10px;
+}
+
+/* Rows */
+.asset-table tbody tr {
+    border-bottom: 1px solid var(--border-table-row);
+    transition: background 0.25s ease, border-color 0.3s ease;
+}
+
+.asset-table tbody tr:hover {
+    background: var(--bg-table-row-hover);
+    transform: scale(1.01);
+}
+
+.asset-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* ============================================================
+   PAGE WRAPPER & CARD
+   ============================================================ */
+
+.asset-page-wrapper {
+    width: 100%;
+    max-width: 1500px;
+    margin: 40px auto;
+}
+
+.asset-card {
+    background: var(--bg-asset-card);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-asset-card);
+    border: 1px solid var(--border-asset-card);
+    backdrop-filter: blur(16px);   /* ← ADD THIS */
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Card header */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--color-card-heading);
+    transition: color 0.3s ease;
+}
+
+/* ============================================================
+   FILTER ROW
+   ============================================================ */
+
+.filter-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.filter-row input  { width: 30%; }
+.filter-row select { width: 30%; }
+
+.filter-row input,
+.filter-row select {
+    background: var(--bg-filter-input);
+    border: 1px solid var(--border-filter-input);
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: var(--color-filter-input);
+    font-size: 13px;
+    font-family: "Segoe UI", sans-serif;
+    transition: background 0.3s ease, border-color 0.2s ease, color 0.3s ease;
+}
+
+.filter-row input:focus,
+.filter-row select:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
+}
+
+.filter-row select option {
+    background: var(--bg-filter-input);
+    color: var(--color-filter-input);
+}
+
+/* ============================================================
+   CREATE BUTTON
+   ============================================================ */
+
+.create-btn {
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+}
+
+.create-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.6);
+    background: linear-gradient(135deg, #1d4ed8, #4338ca);
+}
+
+.theme-light .create-btn {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    border: none;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    color: white;
+}
+
+.theme-light .create-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8, #4338ca);
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.55);
+}
+
+/* ============================================================
+   STATUS BADGES
+   ============================================================ */
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Dark-mode badge colours stay vivid in light mode too —
+   they already use semi-transparent backgrounds so they
+   naturally lighten against white. No overrides needed. */
+
+.status-Saved {
+    background: rgba(234, 179, 8, 0.15);
+    color: #b45309;           /* amber-700 — readable on both bg */
+    padding: 6px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    display: inline-block; white-space: nowrap;
+}
+
+.theme-dark .status-Saved { color: #eab308; }
+
+.status-InProgress {
+    background: rgba(59, 130, 246, 0.15);
+    color: #1d4ed8;
+    padding: 6px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    display: inline-block; white-space: nowrap;
+}
+
+.theme-dark .status-InProgress { color: #3b82f6; }
+
+.status-Referred {
+    background: rgba(16, 185, 129, 0.15);
+    color: #047857;
+    padding: 6px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    display: inline-block; white-space: nowrap;
+}
+
+.theme-dark .status-Referred { color: #10b981; }
+
+.status-Rejected {
+    background: rgba(239, 68, 68, 0.15);
+    color: #b91c1c;
+    padding: 6px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    display: inline-block; white-space: nowrap;
+}
+
+.theme-dark .status-Rejected { color: #ef4444; }
+
+.status-Approved {
+    background: rgba(34, 197, 94, 0.15);
+    color: #166534;
+    padding: 6px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    display: inline-block; white-space: nowrap;
+}
+
+.theme-dark .status-Approved { color: #22c55e; }
+
+.status-referred {
+    background: rgba(245, 158, 11, 0.15);
+    color: #92400e;
+    padding: 6px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    display: inline-block; white-space: nowrap;
+}
+
+.theme-dark .status-referred { color: #f59e0b; }
+
+.status-validated {
+    background: rgba(0, 200, 83, 0.15);
+    color: #065f46;
+    padding: 6px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    display: inline-block; white-space: nowrap;
+}
+
+.theme-dark .status-validated { color: #00c853; }
+
+/* ============================================================
+   ROLE BADGES
+   ============================================================ */
+
+.status-requester { background: rgba(234,179,8,0.15);  color: #b45309; }
+.status-approver  { background: rgba(37,99,235,0.15);  color: #1d4ed8; }
+.status-fa        { background: rgba(168,85,247,0.15); color: #7c3aed; }
+.status-taxation  { background: rgba(14,165,233,0.15); color: #0369a1; }
+.status-admin     { background: rgba(16,185,129,0.15); color: #047857; }
+
+.theme-dark .status-requester { color: #facc15; }
+.theme-dark .status-approver  { color: #3b82f6; }
+.theme-dark .status-fa        { color: #c084fc; }
+.theme-dark .status-taxation  { color: #38bdf8; }
+.theme-dark .status-admin     { color: #10b981; }
+
+/* ============================================================
+   ACTION BUTTONS
+   ============================================================ */
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.asset-table td:last-child {
+    min-width: 160px;
+    max-width: 200px;
+}
+
+/* Icon button base */
+.icon-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* View / Edit button */
+.view-btn,
+.asset-table .view-btn {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(59, 130, 246, 0.12);
+    color: #1d4ed8;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+}
+
+.theme-dark .view-btn,
+.theme-dark .asset-table .view-btn {
+    color: #60a5fa;
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.view-btn:hover,
+.asset-table .view-btn:hover {
+    background: rgba(59, 130, 246, 0.22);
+    color: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.25);
+}
+
+.theme-dark .view-btn:hover,
+.theme-dark .asset-table .view-btn:hover {
+    color: #93c5fd;
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
+}
+
+.view-btn:disabled {
+    background: rgba(0, 0, 0, 0.06);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.theme-dark .view-btn:disabled { background: #444; }
+
+/* Cancel / Delete button */
+.cancel-btn {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(239, 68, 68, 0.1);
+    color: #b91c1c;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.theme-dark .cancel-btn { color: #f87171; }
+
+.cancel-btn:hover {
+    background: rgba(239, 68, 68, 0.22);
+    color: #991b1b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.25);
+}
+
+.theme-dark .cancel-btn:hover {
+    color: #fca5a5;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
+}
+
+/* History button */
+.history-btn {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(99, 102, 241, 0.1);
+    color: #4338ca;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.theme-dark .history-btn { color: #818cf8; }
+
+.history-btn:hover {
+    background: rgba(99, 102, 241, 0.2);
+    color: #3730a3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.25);
+}
+
+.theme-dark .history-btn:hover {
+    color: #a5b4fc;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.3);
+}
+
+/* Validated button */
+.validated-btn {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(0, 200, 83, 0.1);
+    color: #065f46;
+    border: 1px solid rgba(0, 200, 83, 0.3);
+    border-radius: 6px;
+    cursor: default;
+    display: inline-block;
+}
+
+.theme-dark .validated-btn { color: #00c853; }
+
+/* Invoice button */
+.invoice-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #e53935;
+    padding: 4px 6px;
+    transition: opacity 0.2s;
+}
+
+.invoice-btn:hover { opacity: 0.7; }
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+
+.pagination-wrapper {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.pagination {
+    display: inline-flex;
+    border: 1px solid var(--border-pagination);
+    border-radius: 0;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.pagination button {
+    border: none;
+    border-right: 1px solid var(--border-pagination);
+    background: var(--bg-pagination-btn);
+    color: var(--color-pagination-btn);
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    min-width: 36px;
+    border-radius: 0;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.3s ease;
+}
+
+.pagination button:last-child {
+    border-right: none;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #4f46e5;
+    color: white;
+}
+
+.active-page {
+    background: #4f46e5 !important;
+    color: white !important;
+}
+
+.pagination button:disabled {
+    background: var(--bg-pagination-disabled);
+    color: var(--color-pagination-disabled);
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   STATUS HISTORY POPUP
+   ============================================================ */
+
+.history-popup .modal-body {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 20px 24px;
+}
+
+.history-popup .modal-actions {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-modal-actions);
+    display: flex;
+    justify-content: flex-end;
+    transition: border-color 0.3s ease;
+}

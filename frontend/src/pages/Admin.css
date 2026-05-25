@@ -1,0 +1,124 @@
+.admin-page {
+    padding: 40px;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    color: white;
+}
+
+/* ===== Header ===== */
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.admin-header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.admin-header p {
+    color: #94a3b8;
+}
+
+.create-user-btn {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.create-user-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ===== Card ===== */
+
+.admin-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+/* ===== Table ===== */
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-table th {
+    text-align: left;
+    padding: 12px;
+    color: #94a3b8;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.user-table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.no-data {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+}
+
+/* ===== Role Badges ===== */
+
+.role-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+/* Role Colors */
+
+.role-badge.requester {
+    background: rgba(234, 179, 8, 0.2);
+    color: #facc15;
+}
+
+.role-badge.approver {
+    background: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+}
+
+.role-badge.taxation {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+.role-badge.fa {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+}
+
+.role-badge.admin {
+    background: rgba(139, 92, 246, 0.2);
+    color: #a78bfa;
+}
+
+/* ===== Buttons ===== */
+
+.edit-btn {
+    background: #2563eb;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.edit-btn:hover {
+    background: #1d4ed8;
+}

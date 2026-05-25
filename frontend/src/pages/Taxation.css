@@ -1,0 +1,144 @@
+/* ===== TAXATION PAGE ===== */
+
+.tax-container {
+    min-height: 100vh;
+    width: 100%;
+    background: radial-gradient(circle at center, #1c1c1c 0%, #111111 60%, #0b0b0b 100%);
+    color: white;
+    font-family: "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+
+.tax-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+}
+
+.tax-title-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.tax-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(79, 70, 229, 0.3));
+    border: 1px solid rgba(79, 70, 229, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: #818cf8;
+}
+
+.tax-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+    color: #f1f5f9;
+    letter-spacing: 0.3px;
+}
+
+.tax-subtitle {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+    margin: 4px 0 0 0;
+}
+
+/* ===== USER PANEL ===== */
+
+.tax-header-right {
+    display: flex;
+    align-items: center;
+}
+
+.tax-user-panel {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+}
+
+.tax-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 15px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.tax-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tax-username {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.tax-role {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: capitalize;
+}
+
+.tax-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.tax-date {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    white-space: nowrap;
+}
+
+.tax-logout-btn {
+    padding: 7px 15px;
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.tax-logout-btn:hover {
+    background: #ef4444;
+    color: white;
+    border-color: #ef4444;
+}
+
+/* ===== BODY ===== */
+
+.tax-body {
+    flex: 1;
+    padding: 32px 48px;
+}

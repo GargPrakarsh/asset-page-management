@@ -1,0 +1,182 @@
+/* ============================================================
+   THEME VARIABLES FOR USER MODAL
+   ============================================================ */
+
+.theme-dark {
+    --umodal-overlay-bg:     rgba(0, 0, 0, 0.65);
+    --umodal-card-bg:        linear-gradient(145deg, #1b1b1b, #121212);
+    --umodal-card-border:    rgba(255, 255, 255, 0.06);
+    --umodal-card-shadow:    0 25px 60px rgba(0, 0, 0, 0.7);
+    --umodal-title-color:    #f1f5f9;
+    --umodal-close-color:    rgba(255, 255, 255, 0.6);
+    --umodal-close-hover:    rgba(255, 255, 255, 1);
+    --umodal-label-color:    rgba(255, 255, 255, 0.7);
+    --umodal-input-bg:       #1e1e1e;
+    --umodal-input-border:   #333333;
+    --umodal-input-color:    #ffffff;
+    --umodal-input-placeholder: #666666;
+}
+
+.theme-light {
+    --umodal-overlay-bg:     rgba(0, 0, 0, 0.4);
+    --umodal-card-bg:        linear-gradient(145deg, #ffffff, #f4f6fd);
+    --umodal-card-border:    rgba(0, 0, 0, 0.08);
+    --umodal-card-shadow:    0 25px 60px rgba(30, 30, 80, 0.15);
+    --umodal-title-color:    #1a1d2e;
+    --umodal-close-color:    rgba(30, 30, 60, 0.5);
+    --umodal-close-hover:    rgba(30, 30, 60, 1);
+    --umodal-label-color:    rgba(30, 30, 60, 0.65);
+    --umodal-input-bg:       #ffffff;
+    --umodal-input-border:   #c8d0e4;
+    --umodal-input-color:    #1a1d2e;
+    --umodal-input-placeholder: #9ca3af;
+}
+
+/* ================= MODAL OVERLAY ================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--umodal-overlay-bg);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* ================= MODAL CARD ================= */
+
+.modal-card {
+    width: 500px;
+    border-radius: 18px;
+    padding: 30px;
+    background: var(--umodal-card-bg);
+    border: 1px solid var(--umodal-card-border);
+    box-shadow: var(--umodal-card-shadow);
+    animation: fadeIn 0.25s ease;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* ================= HEADER ================= */
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--umodal-title-color);
+    transition: color 0.3s ease;
+}
+
+.close-btn {
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--umodal-close-color);
+    transition: color 0.2s ease, transform 0.2s ease;
+    background: none;
+    border: none;
+}
+
+.close-btn:hover {
+    color: var(--umodal-close-hover);
+    transform: rotate(90deg);
+}
+
+/* ================= FORM ================= */
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.modal-form label {
+    font-size: 13px;
+    color: var(--umodal-label-color);
+    transition: color 0.3s ease;
+}
+
+.modal-form input,
+.modal-form select {
+    background: var(--umodal-input-bg);
+    border: 1px solid var(--umodal-input-border);
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--umodal-input-color);
+    font-size: 14px;
+    transition: background 0.3s ease, border-color 0.2s ease, color 0.3s ease;
+}
+
+.modal-form input::placeholder {
+    color: var(--umodal-input-placeholder);
+}
+
+.modal-form input:focus,
+.modal-form select:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+    outline: none;
+}
+
+/* ================= BUTTONS ================= */
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.save-btn {
+    padding: 8px 18px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.25s ease;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.4);
+}
+
+.cancel-btn {
+    padding: 8px 18px;
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.cancel-btn:hover {
+    background: rgba(239, 68, 68, 0.25);
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1);    }
+}
+
+.input-error {
+    border-color: #f87171 !important;
+}
+
+.error-text {
+    color: #f87171;
+    font-size: 12px;
+    margin-top: -10px;
+}
