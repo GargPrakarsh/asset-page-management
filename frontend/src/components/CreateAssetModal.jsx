@@ -267,22 +267,22 @@ export default function CreateAssetModal({
     };
 
     useEffect(() => {
-        axios.get("${API_URL}/master/sales-type")
+        axios.get(`${API_URL}/master/sales-type`)
             .then(res => setSalesTypes(res.data));
 
-        axios.get("${API_URL}/master/asset-category")
+        axios.get(`${API_URL}/master/asset-category`)
             .then(res => setAssetCategories(res.data));
 
-        axios.get("${API_URL}/master/unit-category")
+        axios.get(`${API_URL}/master/unit-category`)
             .then(res => setUnitCategories(res.data));
 
-        axios.get("${API_URL}/master/document-type")
+        axios.get(`${API_URL}/master/document-type`)
             .then(res => setDocumentTypes(res.data));
 
-        axios.get("${API_URL}/master/transaction-type")
+        axios.get(`${API_URL}/master/transaction-type`)
             .then(res => setTransactionTypes(res.data));
 
-        axios.get("${API_URL}/master/uqc")
+        axios.get(`${API_URL}/master/uqc`)
             .then(res => setUqcList(res.data))
             .catch(err => console.log(err));
 

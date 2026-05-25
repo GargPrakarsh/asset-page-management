@@ -29,7 +29,7 @@ export default function FAAssetList() {
     const fetchAssets = async () => {
         try {
 
-            const res = await axios.get("${API_URL}/asset/list");
+            const res = await axios.get(`${API_URL}/asset/list`);
 
             const filtered = res.data.filter(
                 (a) => a.trans_status_id === 2

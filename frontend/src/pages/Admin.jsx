@@ -31,7 +31,7 @@ export default function Admin() {
 
     const fetchUsers = async () => {
         try {
-            const res = await axios.get("${API_URL}/admin/users");
+            const res = await axios.get(`${API_URL}/admin/users`);
             setUsers(res.data);
         } catch (err) {
             console.error(err);

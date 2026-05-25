@@ -202,7 +202,7 @@ export default function TaxationReport() {
         setLoading(true);
         setError("");
         try {
-            const res = await axios.get("${API_URL}/asset/disposal-report", { params });
+            const res = await axios.get(`${API_URL}/asset/disposal-report`, { params });
             setRecords(res.data);
             setCurrentPage(1);
         } catch {

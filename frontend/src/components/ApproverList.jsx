@@ -27,7 +27,7 @@ export default function AssetList() {
 
     const fetchAssets = async () => {
         try {
-            const res = await axios.get("${API_URL}/asset/list/rm");
+            const res = await axios.get(`${API_URL}/asset/list/rm`);
 
             const filtered = res.data.filter(
                 (a) => a.trans_status_id === 1

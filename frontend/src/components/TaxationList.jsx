@@ -76,7 +76,7 @@ export default function TaxationAssetList() {
 
     const fetchAssets = async () => {
         try {
-            const res = await axios.get("${API_URL}/asset/list/taxation");
+            const res = await axios.get(`${API_URL}/asset/list/taxation`);
             setAssets(res.data);  // ✅ correct
         } catch (err) {
             console.error(err);
